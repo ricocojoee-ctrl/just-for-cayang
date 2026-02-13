@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background-color: #ffe6f0;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+  }
+  #noBtn, #yesBtn, #nextBtn {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+  #noBtn {
+    background-color: #ff6666;
+    color: white;
+    position: absolute;
+  }
+  #yesBtn {
+    background-color: #ff3399;
+    color: white;
+  }
+  #nextBtn {
+    background-color: #33cc33;
+    color: white;
+    display: none;
+  }
+  #wish {
+    margin-top: 30px;
+    font-size: 18px;
+    display: none;
+    background-color: #fff0f5;
+    border: 2px solid #ff3399;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    white-space: pre-line;
+  }
+  #flower {
+    margin-top: 30px;
+    display: none;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s ease;
+  }
+  #flower.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+  }
+  #flower img {
+    width: 250px; /* adjust size for bouquet */
+    border-radius: 10px;
+  }
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: red;
+    animation: floatUp 4s linear forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-500px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Valentine’s Day 💖</h1>
+<p>Will you be my Valentine?</p>
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<div id="wish">
+For my favorite Sweetheart aka CAYANGG or MAMIIII DRAGONN🫣❤️, I love you more than you know today, tomorrow, and forever. You mean everything to me, and I’m so grateful to have you in my life. I will always be by your side, loving you with all my heart. You are my sweetheart, my beautiful girl, my love, my princess, and my everything. I’ll find a thousand ways to love you not just today but always, and I hope you always know how important you are to me and how much you truly mean to my heart. I wish to celebrate Valentine’s Day with you for many years to come, and I’m so thankful to have you as my Sayanggg, My Best Friend, My Listener, and the one who gives me a reason to smile every single day. HAPPY VALENTINES DAY, SAYANGGG❤️. I LOVE YOU SO MUCH ❤️
+</div>
+
+<button id="nextBtn">Next</button>
+
+<div id="flower">
+  <img src="814299bd-d533-48df-a8e4-59cbdf5830e5.png" alt="Flower Bouquet">
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const wish = document.getElementById('wish');
+  const nextBtn = document.getElementById('nextBtn');
+  const flower = document.getElementById('flower');
+
+  // Make the "No" button run away
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  });
+
+  // Show the wish when "Yes" clicked
+  yesBtn.addEventListener('click', () => {
+    wish.style.display = 'block';
+    nextBtn.style.display = 'inline-block';
+  });
+
+  // Show the flower with fade-in zoom and start hearts
+  nextBtn.addEventListener('click', () => {
+    flower.classList.add('show');
+    nextBtn.style.display = 'none';
+    startHearts();
+  });
+
+  // Function to create floating hearts
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+      heart.innerHTML = '❤️';
+      document.body.appendChild(heart);
+
+      // Remove heart after animation
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
